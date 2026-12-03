@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026120302), 2026-12-03
+
+- Requires filter_shelllab 0.3.0 (Phase 2 Git set, live SVG graph and 8 Git presets).
+
 ## 0.2.0 (2026120301), 2026-12-03
 
 - The button inserts the first ready Linux exercise (preset first-steps) with its task text and the Check button.
