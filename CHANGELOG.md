@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.2.0 (2026120301), 2026-12-03
+
+- The button inserts the first ready Linux exercise (preset first-steps) with its task text and the Check button.
+- Requires filter_shelllab 0.2.0.
+
+## 0.1.0 (2026120300), 2026-12-03
+
+- Phase 0 scaffold of tiny_shelllab: version, language strings (en, sr_lt, sr_cr), privacy provider and CI.
+- The button inserts a starter Linux scenario.
