@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 - 2026-12-05 (stable)
+- The embed in the editor is shown as a card with a header, as in CodeLab.
+
 ## 0.3.0 (2026120302), 2026-12-03
 
 - Requires filter_shelllab 0.3.0 (Phase 2 Git set, live SVG graph and 8 Git presets).
