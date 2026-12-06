@@ -23,8 +23,36 @@
  */
 
 $string['buttontitle'] = 'Insert a ShellLab exercise';
+$string['checks'] = 'Extra checks (JSON)';
+$string['checkshelp'] = 'A list of checks such as {"type": "file_exists", "path": "/home/student/result.txt"}; they come after the checks of the preset. The Check button appears when there is at least one.';
+$string['cwd'] = 'Starting folder';
+$string['errorchecks'] = 'The extra checks must be a JSON list of objects that have a "type".';
+$string['errorfiles'] = 'The starting files: line {$a} is not a header "=== /absolute/path [mode] [owner]".';
+$string['errorhistory'] = 'The Git history must be a JSON list of steps.';
+$string['errortoolarge'] = 'The exercise is too large for a text of the page.';
+$string['files'] = 'Starting files';
+$string['fileshelp'] = 'Each file starts with a line "=== /path [mode] [owner] [nonl]" followed by its content; a path that ends with / is a folder.';
+$string['githistory'] = 'Git history (JSON)';
+$string['githistoryhelp'] = 'Steps that run before the student starts: {"commit": "message", "files": {"a.txt": "text\n"}}, {"branch": "name"}, {"switch": "name"}, {"merge": "name"}, {"tag": "name"}.';
+$string['gitpath'] = 'Repository folder';
+$string['gitremote'] = 'Add the remote origin';
+$string['group_git'] = 'Git exercises';
+$string['group_linux'] = 'Linux exercises';
+$string['hostname'] = 'Computer name';
 $string['menuitem'] = 'ShellLab exercise';
+$string['modaledittitle'] = 'Edit the ShellLab exercise';
+$string['modaltitle'] = 'Insert a ShellLab exercise';
+$string['mode'] = 'Mode';
+$string['mode_git'] = 'Git';
+$string['mode_linux'] = 'Linux';
 $string['placeholder'] = 'ShellLab exercise (shown when the ShellLab filter is on)';
 $string['pluginname'] = 'ShellLab';
+$string['preset'] = 'Ready exercise';
+$string['presetnone'] = 'None: an exercise of my own';
+$string['presetnote'] = 'The exercise brings its task text, files and checks; what you add below comes after them.';
 $string['privacy:metadata'] = 'The ShellLab TinyMCE plugin does not store any personal data.';
 $string['shelllab:viewplugin'] = 'Use the ShellLab button in the TinyMCE editor';
+$string['showcheatsheet'] = 'Cheat sheet';
+$string['showfiletree'] = 'File tree';
+$string['showgitgraph'] = 'Git graph';
+$string['user'] = 'User';

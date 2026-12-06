@@ -1,0 +1,138 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tiny_shelllab/modal
+
+    Dialog for inserting or editing a ShellLab exercise in TinyMCE.
+
+    Context variables required for this template:
+    * uniqid - unique DOM id prefix
+    * presetgroups - array of {label, items: [{id, label, selected}]}
+    * linuxmode, gitmode - the mode is selected
+    * user, hostname, cwd - the machine
+    * files - the starting files as text
+    * gitpath, githistory, gitremote - the Git repository
+    * showfiletree, showgitgraph, showcheatsheet - the panels
+    * checks - extra checks as JSON
+
+    Example context (json):
+    {
+        "uniqid": "shelllab-modal-1",
+        "presetgroups": [{"label": "Linux", "items": [{"id": "first-steps", "label": "First steps", "selected": true}]}],
+        "linuxmode": true,
+        "gitmode": false,
+        "user": "",
+        "hostname": "",
+        "cwd": "",
+        "files": "",
+        "gitpath": "",
+        "githistory": "",
+        "gitremote": false,
+        "showfiletree": true,
+        "showgitgraph": false,
+        "showcheatsheet": true,
+        "checks": ""
+    }
+}}
+<form class="tiny_shelllab-form" data-region="shelllab-form">
+    <div class="row g-2 mb-2">
+        <div class="col-md-8">
+            <label class="form-label form-label-sm mb-1" for="{{uniqid}}-preset">{{#str}}preset, tiny_shelllab{{/str}}</label>
+            <select id="{{uniqid}}-preset" class="form-select form-select-sm" data-field="preset">
+                <option value="">{{#str}}presetnone, tiny_shelllab{{/str}}</option>
+                {{#presetgroups}}
+                <optgroup label="{{label}}">
+                    {{#items}}
+                    <option value="{{id}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                    {{/items}}
+                </optgroup>
+                {{/presetgroups}}
+            </select>
+            <div class="form-text small" data-region="preset-note">{{#str}}presetnote, tiny_shelllab{{/str}}</div>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label form-label-sm mb-1" for="{{uniqid}}-mode">{{#str}}mode, tiny_shelllab{{/str}}</label>
+            <select id="{{uniqid}}-mode" class="form-select form-select-sm" data-field="mode">
+                <option value="linux" {{#linuxmode}}selected{{/linuxmode}}>{{#str}}mode_linux, tiny_shelllab{{/str}}</option>
+                <option value="git" {{#gitmode}}selected{{/gitmode}}>{{#str}}mode_git, tiny_shelllab{{/str}}</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row g-2 mb-2">
+        <div class="col-md-3">
+            <label class="form-label form-label-sm mb-1" for="{{uniqid}}-user">{{#str}}user, tiny_shelllab{{/str}}</label>
+            <input id="{{uniqid}}-user" class="form-control form-control-sm" type="text" maxlength="32" data-field="user" value="{{user}}" placeholder="student">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label form-label-sm mb-1" for="{{uniqid}}-host">{{#str}}hostname, tiny_shelllab{{/str}}</label>
+            <input id="{{uniqid}}-host" class="form-control form-control-sm" type="text" maxlength="32" data-field="hostname" value="{{hostname}}" placeholder="lab01">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label form-label-sm mb-1" for="{{uniqid}}-cwd">{{#str}}cwd, tiny_shelllab{{/str}}</label>
+            <input id="{{uniqid}}-cwd" class="form-control form-control-sm font-monospace" type="text" data-field="cwd" value="{{cwd}}" placeholder="/home/student">
+        </div>
+    </div>
+
+    <div class="mb-2">
+        <label class="form-label form-label-sm mb-1" for="{{uniqid}}-files">{{#str}}files, tiny_shelllab{{/str}}</label>
+        <textarea id="{{uniqid}}-files" class="form-control form-control-sm font-monospace" rows="6" data-field="files" spellcheck="false" placeholder="=== /home/student/data.txt&#10;first line&#10;second line">{{files}}</textarea>
+        <div class="form-text small">{{#str}}fileshelp, tiny_shelllab{{/str}}</div>
+    </div>
+
+    <div data-section="git-only">
+        <div class="row g-2 mb-2">
+            <div class="col-md-8">
+                <label class="form-label form-label-sm mb-1" for="{{uniqid}}-gitpath">{{#str}}gitpath, tiny_shelllab{{/str}}</label>
+                <input id="{{uniqid}}-gitpath" class="form-control form-control-sm font-monospace" type="text" data-field="gitPath" value="{{gitpath}}" placeholder="/home/student/project">
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <div class="form-check mb-1">
+                    <input id="{{uniqid}}-remote" class="form-check-input" type="checkbox" data-field="gitRemote" {{#gitremote}}checked{{/gitremote}}>
+                    <label class="form-check-label small" for="{{uniqid}}-remote">{{#str}}gitremote, tiny_shelllab{{/str}}</label>
+                </div>
+            </div>
+        </div>
+        <div class="mb-2">
+            <label class="form-label form-label-sm mb-1" for="{{uniqid}}-history">{{#str}}githistory, tiny_shelllab{{/str}}</label>
+            <textarea id="{{uniqid}}-history" class="form-control form-control-sm font-monospace" rows="5" data-field="gitHistory" spellcheck="false" placeholder='[{"commit": "First commit", "files": {"README.md": "# Project\n"}}, {"branch": "feature"}]'>{{githistory}}</textarea>
+            <div class="form-text small">{{#str}}githistoryhelp, tiny_shelllab{{/str}}</div>
+        </div>
+    </div>
+
+    <div class="mb-2">
+        <label class="form-label form-label-sm mb-1" for="{{uniqid}}-checks">{{#str}}checks, tiny_shelllab{{/str}}</label>
+        <textarea id="{{uniqid}}-checks" class="form-control form-control-sm font-monospace" rows="4" data-field="checks" spellcheck="false" placeholder='[{"type": "file_exists", "path": "/home/student/result.txt"}]'>{{checks}}</textarea>
+        <div class="form-text small">{{#str}}checkshelp, tiny_shelllab{{/str}}</div>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center gap-3 pt-1">
+        <div class="form-check form-check-inline mb-0">
+            <input id="{{uniqid}}-tree" class="form-check-input" type="checkbox" data-field="showFileTree" {{#showfiletree}}checked{{/showfiletree}}>
+            <label class="form-check-label small" for="{{uniqid}}-tree">{{#str}}showfiletree, tiny_shelllab{{/str}}</label>
+        </div>
+        <div class="form-check form-check-inline mb-0" data-section="git-only">
+            <input id="{{uniqid}}-graph" class="form-check-input" type="checkbox" data-field="showGitGraph" {{#showgitgraph}}checked{{/showgitgraph}}>
+            <label class="form-check-label small" for="{{uniqid}}-graph">{{#str}}showgitgraph, tiny_shelllab{{/str}}</label>
+        </div>
+        <div class="form-check form-check-inline mb-0">
+            <input id="{{uniqid}}-cheat" class="form-check-input" type="checkbox" data-field="showCheatSheet" {{#showcheatsheet}}checked{{/showcheatsheet}}>
+            <label class="form-check-label small" for="{{uniqid}}-cheat">{{#str}}showcheatsheet, tiny_shelllab{{/str}}</label>
+        </div>
+    </div>
+    <div class="alert alert-danger mt-2 mb-0" role="alert" data-region="error" hidden></div>
+</form>

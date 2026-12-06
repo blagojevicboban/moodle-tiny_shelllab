@@ -14,7 +14,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Commands of tiny_shelllab: the toolbar button and menu item insert a starter exercise.
+ * Commands of tiny_shelllab: the toolbar button, the menu item and the double click open the dialog of an exercise.
  *
  * @module     tiny_shelllab/commands
  * @copyright  2026 Boban Blagojević
@@ -22,30 +22,33 @@
  */
 
 import {getStrings} from 'core/str';
+import Notification from 'core/notification';
 import {component, buttonName, menuItemName, icon, iconSvg} from './common';
-import {STARTER, buildEmbedHtml} from './embed';
+import {findSelectedEmbed, openModal} from './ui';
 
 /**
- * Set up the icon, the toolbar button and the menu item.
+ * Set up the icon, the toolbar button, the menu item and the double click that edit an exercise.
  *
  * @returns {Promise<Function>}
  */
 export const getSetup = async() => {
-    const [buttonTitle, menuTitle, placeholder] = await getStrings([
+    const [buttonTitle, menuTitle] = await getStrings([
         {key: 'buttontitle', component},
         {key: 'menuitem', component},
-        {key: 'placeholder', component},
     ]);
 
     return (editor) => {
         editor.ui.registry.addIcon(icon, iconSvg);
-        const insert = () => {
-            const result = buildEmbedHtml(STARTER, placeholder);
-            if (result.ok) {
-                editor.insertContent(result.html);
-            }
+        const open = () => {
+            openModal(editor).catch(Notification.exception);
         };
-        editor.ui.registry.addButton(buttonName, {icon, tooltip: buttonTitle, onAction: insert});
-        editor.ui.registry.addMenuItem(menuItemName, {icon, text: menuTitle, onAction: insert});
+        editor.ui.registry.addButton(buttonName, {icon, tooltip: buttonTitle, onAction: open});
+        editor.ui.registry.addMenuItem(menuItemName, {icon, text: menuTitle, onAction: open});
+        editor.on('DblClick', (ev) => {
+            const target = ev.target?.closest?.('.shelllab-embed, [data-shelllab]') || findSelectedEmbed(editor);
+            if (target) {
+                openModal(editor, target).catch(Notification.exception);
+            }
+        });
     };
 };

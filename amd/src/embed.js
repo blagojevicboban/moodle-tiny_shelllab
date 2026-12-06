@@ -25,8 +25,7 @@
 export const MAX_CONFIG_BYTES = 800 * 1024;
 
 /**
- * The exercise inserted by the toolbar button until the dialog of phase 3 exists: the first ready Linux exercise, with its
- * task text and the Check button of the filter.
+ * The first ready Linux exercise (the starting point of the tests).
  */
 export const STARTER = {
     schema: 'shelllab-v1',

@@ -3,9 +3,8 @@
 A TinyMCE button that inserts a ShellLab exercise (a Linux terminal with a virtual file system and Git) into any
 Moodle text. The exercise is shown by the ShellLab filter (`filter_shelllab`), which this plugin requires.
 
-**Status: 0.2.0 alpha (phase 1).** The button inserts the first ready Linux exercise (`"preset": "first-steps"`) with
-its task text and the Check button of filter_shelllab; the dialog for the starting files, users, Git history and presets
-comes in phase 3.
+**Status: 0.4.0 alpha (phase 3).** The button opens a dialog: a ready exercise, or one of your own with starting
+files, users, a Git history, extra checks and the panels. Double click an exercise in the editor to edit it.
 
 ## Requirements
 

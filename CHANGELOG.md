@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 (2026120700), 2026-12-07 (phase 3)
+
+- The button opens a dialog instead of inserting a fixed exercise: a ready exercise (Linux and Git groups, titles from
+  filter_shelllab) or an exercise of one's own with the mode, user, computer name and starting folder, starting files
+  (a text format with mode and owner), the Git repository (folder, history steps as JSON, the remote origin), extra checks
+  as JSON and the panels (file tree, Git graph, cheat sheet).
+- Double click on an exercise in the editor opens the same dialog to edit it; a mistake in the files, the history or the
+  checks is shown in the dialog and nothing is inserted.
+- Requires filter_shelllab 0.5.1.
+
 ## 0.3.2 - 2026-12-05 (stable)
 - The embed card styles are in editor_styles.css, the only stylesheet Moodle loads into the editor, so the card shows. The toolbar icon is drawn as an outline: Moodle CSS filled the shapes.
 
