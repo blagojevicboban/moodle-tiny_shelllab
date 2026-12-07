@@ -81,13 +81,14 @@ export const openModal = async(editor, targetEl = null) => {
         {key: 'group_git', component},
         {key: 'errorfiles', component},
         {key: 'errorhistory', component},
+        {key: 'errorhub', component},
         {key: 'errorchecks', component},
         {key: 'errortoolarge', component},
         ...PRESET_IDS.map((id) => ({key: `preset_${id}_title`, component: FILTER})),
     ];
     const strings = await getStrings(keys);
-    const [title, saveLabel, placeholder, groupLinux, groupGit, errorFiles, errorHistory, errorChecks, errorTooLarge,
-        ...presetTitles] = strings;
+    const [title, saveLabel, placeholder, groupLinux, groupGit, errorFiles, errorHistory, errorHub, errorChecks,
+        errorTooLarge, ...presetTitles] = strings;
     const titles = Object.fromEntries(PRESET_IDS.map((id, i) => [id, presetTitles[i]]));
     const {html} = await Templates.renderForPromise('tiny_shelllab/modal', {
         uniqid: `shelllab-modal-${++modalSeq}`,
@@ -101,6 +102,7 @@ export const openModal = async(editor, targetEl = null) => {
         gitpath: values.gitPath,
         githistory: values.gitHistory,
         gitremote: values.gitRemote,
+        githubhub: values.gitHub,
         showfiletree: values.showFileTree,
         showgitgraph: values.showGitGraph,
         showcheatsheet: values.showCheatSheet,
@@ -149,6 +151,7 @@ export const openModal = async(editor, targetEl = null) => {
             gitPath: field('gitPath').value.trim(),
             gitHistory: field('gitHistory').value,
             gitRemote: field('gitRemote').checked,
+            gitHub: field('gitHub').value,
             showFileTree: field('showFileTree').checked,
             showGitGraph: graph.checked,
             showCheatSheet: field('showCheatSheet').checked,
@@ -159,7 +162,7 @@ export const openModal = async(editor, targetEl = null) => {
         let html2 = null;
         if (result.error) {
             message = result.error.startsWith('files:') ? errorFiles.replace('{$a}', result.error.slice(6))
-                : (result.error === 'history' ? errorHistory : errorChecks);
+                : (result.error === 'history' ? errorHistory : (result.error === 'hub' ? errorHub : errorChecks));
         } else {
             const built = buildEmbedHtml(result.config, placeholder);
             if (built.ok) {

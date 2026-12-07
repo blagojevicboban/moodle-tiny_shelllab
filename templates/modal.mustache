@@ -25,7 +25,7 @@
     * linuxmode, gitmode - the mode is selected
     * user, hostname, cwd - the machine
     * files - the starting files as text
-    * gitpath, githistory, gitremote - the Git repository
+    * gitpath, githistory, gitremote, githubhub - the Git repository and the simulated GitHub
     * showfiletree, showgitgraph, showcheatsheet - the panels
     * checks - extra checks as JSON
 
@@ -42,6 +42,7 @@
         "gitpath": "",
         "githistory": "",
         "gitremote": false,
+        "githubhub": "",
         "showfiletree": true,
         "showgitgraph": false,
         "showcheatsheet": true,
@@ -111,6 +112,11 @@
             <label class="form-label form-label-sm mb-1" for="{{uniqid}}-history">{{#str}}githistory, tiny_shelllab{{/str}}</label>
             <textarea id="{{uniqid}}-history" class="form-control form-control-sm font-monospace" rows="5" data-field="gitHistory" spellcheck="false" placeholder='[{"commit": "First commit", "files": {"README.md": "# Project\n"}}, {"branch": "feature"}]'>{{githistory}}</textarea>
             <div class="form-text small">{{#str}}githistoryhelp, tiny_shelllab{{/str}}</div>
+        </div>
+        <div class="mb-2">
+            <label class="form-label form-label-sm mb-1" for="{{uniqid}}-hub">{{#str}}githubhub, tiny_shelllab{{/str}}</label>
+            <textarea id="{{uniqid}}-hub" class="form-control form-control-sm font-monospace" rows="3" data-field="gitHub" spellcheck="false" placeholder='{"protected": ["main"], "issues": [{"title": "Fix the price"}]}'>{{githubhub}}</textarea>
+            <div class="form-text small">{{#str}}githubhubhelp, tiny_shelllab{{/str}}</div>
         </div>
     </div>
 

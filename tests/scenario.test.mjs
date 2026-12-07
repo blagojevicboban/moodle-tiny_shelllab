@@ -24,7 +24,7 @@ import assert from 'node:assert/strict';
 import {formatFiles, parseFiles, buildScenario, valuesFromScenario} from '../amd/src/scenario.js';
 
 const blank = {preset: '', mode: 'linux', user: '', hostname: '', cwd: '', files: '', gitPath: '', gitHistory: '',
-    gitRemote: false, showFileTree: true, showGitGraph: false, showCheatSheet: true, checks: ''};
+    gitRemote: false, gitHub: '', showFileTree: true, showGitGraph: false, showCheatSheet: true, checks: ''};
 
 test('files round-trip through the text, with mode, owner, folders and a missing final newline', () => {
     const files = {
@@ -76,4 +76,12 @@ test('the values of an existing embed come back to the same scenario', () => {
         git: {path: '/home/ana/p', history: [{commit: 'One', files: {a: 'x\n'}}]},
         assertions: [{type: 'git_commit_count', min: 1}], ui: {showFileTree: false}};
     assert.deepEqual(buildScenario(valuesFromScenario(cfg)).config, cfg);
+});
+
+test('the simulated GitHub settings add the remote with a hub, and come back into the dialog', () => {
+    const hub = {protected: ['main'], issues: [{title: 'Fix the price'}]};
+    const r = buildScenario({...blank, mode: 'git', gitPath: '/home/student/p', gitHub: JSON.stringify(hub)});
+    assert.deepEqual(r.config.git.remote, {name: 'origin', path: '/srv/git/origin.git', hub});
+    assert.deepEqual(JSON.parse(valuesFromScenario(r.config).gitHub), hub);
+    assert.equal(buildScenario({...blank, mode: 'git', gitHub: '[1]'}).error, 'hub');
 });

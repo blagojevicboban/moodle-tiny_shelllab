@@ -137,9 +137,9 @@ const readJson = (text, kind) => {
  * The scenario of the values of the dialog.
  *
  * @param {Object} v the values: preset, mode, user, hostname, cwd, files (text), gitPath, gitHistory (text), gitRemote,
- *     showFileTree, showGitGraph, showCheatSheet, checks (text)
+ *     gitHub (text), showFileTree, showGitGraph, showCheatSheet, checks (text)
  * @param {Object|null} presetInfo {mode} of the chosen preset, or null
- * @returns {{config: Object|null, error: string|null}} error is 'files:<line>', 'history', 'checks' or null
+ * @returns {{config: Object|null, error: string|null}} error is 'files:<line>', 'history', 'hub', 'checks' or null
  */
 export const buildScenario = (v, presetInfo = null) => {
     const config = {schema: 'shelllab-v1'};
@@ -166,16 +166,23 @@ export const buildScenario = (v, presetInfo = null) => {
     if (Object.keys(parsed.files).length) {
         config.files = parsed.files;
     }
-    if (mode === 'git' && (!v.preset || v.gitHistory.trim() !== '' || v.gitRemote)) {
+    const hub = readJson(v.gitHub, 'object');
+    if (hub.error) {
+        return {config: null, error: 'hub'};
+    }
+    if (mode === 'git' && (!v.preset || v.gitHistory.trim() !== '' || v.gitRemote || hub.value)) {
         const history = readJson(v.gitHistory, 'array');
         if (history.error) {
             return {config: null, error: 'history'};
         }
-        if (!v.preset || history.value.length || v.gitRemote) {
+        if (!v.preset || history.value.length || v.gitRemote || hub.value) {
             const git = {path: String(v.gitPath || '').startsWith('/') ? v.gitPath.trim() : (config.cwd || '/home/student'),
                 history: history.value};
-            if (v.gitRemote) {
+            if (v.gitRemote || hub.value) {
                 git.remote = {name: 'origin', path: DEFAULT_REMOTE};
+                if (hub.value) {
+                    git.remote.hub = hub.value;
+                }
             }
             config.git = git;
         }
@@ -224,6 +231,7 @@ export const valuesFromScenario = (cfg) => {
         gitPath: git && typeof git.path === 'string' ? git.path : '',
         gitHistory: git && Array.isArray(git.history) && git.history.length ? JSON.stringify(git.history, null, 2) : '',
         gitRemote: !!(git && git.remote),
+        gitHub: git && git.remote && git.remote.hub ? JSON.stringify(git.remote.hub, null, 2) : '',
         showFileTree: ui.showFileTree !== false,
         showGitGraph: typeof ui.showGitGraph === 'boolean' ? ui.showGitGraph : mode === 'git',
         showCheatSheet: ui.showCheatSheet !== false,

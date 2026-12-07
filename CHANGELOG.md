@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 (2026120702), 2026-12-07
+
+- New dialog field Simulated GitHub (JSON): protected branches, required review, issues and pull requests of an exercise
+  of one's own; it adds the remote origin. The four new GitHub exercises of filter_shelllab 0.7.0 appear in the Git group.
+- Needs filter_shelllab 0.7.0.
+
 ## 0.4.0 (2026120700), 2026-12-07 (phase 3)
 
 - The button opens a dialog instead of inserting a fixed exercise: a ready exercise (Linux and Git groups, titles from
