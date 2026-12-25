@@ -1,5 +1,7 @@
 # ShellLab for TinyMCE (tiny_shelllab)
 
+**Website:** [ShellLab on CodeLab Edu](https://codelabedu.com/linux-git-terminal-moodle) · [playground](https://codelabedu.com/play-shelllab) · [free question packs](https://codelabedu.com/packs)
+
 A TinyMCE button that inserts a ShellLab exercise (a Linux terminal with a virtual file system and Git) into any
 Moodle text. The exercise is shown by the ShellLab filter (`filter_shelllab`), which this plugin requires.
 
