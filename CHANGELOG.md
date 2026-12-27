@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 (2026122700), 2026-12-27
+
+- Lazy-loaded the TinyMCE dialog (`ui-lazy.js` and `scenario-lazy.js`) on demand when opening or double-clicking an exercise, reducing the global `first.js` footprint.
+- Added Behat test for the TinyMCE toolbar button and enabled full Moodle Plugin CI runs by default.
+- Updated `description.html` plugin family list, raised maturity to beta; requires `filter_shelllab` 0.9.0.
+
 ## 0.5.0 (2026120702), 2026-12-07
 
 - New dialog field Simulated GitHub (JSON): protected branches, required review, issues and pull requests of an exercise

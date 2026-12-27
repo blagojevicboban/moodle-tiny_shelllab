@@ -21,7 +21,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {formatFiles, parseFiles, buildScenario, valuesFromScenario} from '../amd/src/scenario.js';
+import {formatFiles, parseFiles, buildScenario, valuesFromScenario} from '../amd/src/scenario-lazy.js';
 
 const blank = {preset: '', mode: 'linux', user: '', hostname: '', cwd: '', files: '', gitPath: '', gitHistory: '',
     gitRemote: false, gitHub: '', showFileTree: true, showGitGraph: false, showCheatSheet: true, checks: ''};

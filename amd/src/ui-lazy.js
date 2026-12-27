@@ -18,7 +18,7 @@
 /**
  * The dialog for inserting and editing a ShellLab exercise in TinyMCE.
  *
- * @module     tiny_shelllab/ui
+ * @module     tiny_shelllab/ui-lazy
  * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,10 +27,10 @@ import ModalSaveCancel from 'core/modal_save_cancel';
 import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import {getStrings} from 'core/str';
-import {PRESETS, PRESET_IDS} from 'filter_shelllab/presets';
+import {PRESETS, PRESET_IDS} from 'filter_shelllab/presets-lazy';
 import {component} from './common';
 import {buildEmbedHtml, parseEmbedConfig} from './embed';
-import {buildScenario, valuesFromScenario} from './scenario';
+import {buildScenario, valuesFromScenario} from './scenario-lazy';
 
 const FILTER = 'filter_shelllab';
 let modalSeq = 0;

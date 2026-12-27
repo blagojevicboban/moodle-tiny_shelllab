@@ -24,7 +24,30 @@
 import {getStrings} from 'core/str';
 import Notification from 'core/notification';
 import {component, buttonName, menuItemName, icon, iconSvg} from './common';
-import {findSelectedEmbed, openModal} from './ui';
+
+/**
+ * The embed at the selection of the editor.
+ *
+ * @param {Object} editor TinyMCE editor
+ * @returns {HTMLElement|null}
+ */
+const findSelectedEmbed = (editor) => {
+    const node = editor.selection?.getNode();
+    if (!node || typeof node.closest !== 'function') {
+        return null;
+    }
+    return node.closest('.shelllab-embed, [data-shelllab]');
+};
+
+/**
+ * Load the dialog lazily and open it.
+ *
+ * @param {Object} editor TinyMCE editor
+ * @param {HTMLElement|null} [targetEl] existing embed
+ * @returns {Promise<void>}
+ */
+const openDialog = (editor, targetEl = null) =>
+    import('tiny_shelllab/ui-lazy').then((mod) => mod.openModal(editor, targetEl));
 
 /**
  * Set up the icon, the toolbar button, the menu item and the double click that edit an exercise.
@@ -40,14 +63,14 @@ export const getSetup = async() => {
     return (editor) => {
         editor.ui.registry.addIcon(icon, iconSvg);
         const open = () => {
-            openModal(editor).catch(Notification.exception);
+            openDialog(editor).catch(Notification.exception);
         };
         editor.ui.registry.addButton(buttonName, {icon, tooltip: buttonTitle, onAction: open});
         editor.ui.registry.addMenuItem(menuItemName, {icon, text: menuTitle, onAction: open});
         editor.on('DblClick', (ev) => {
             const target = ev.target?.closest?.('.shelllab-embed, [data-shelllab]') || findSelectedEmbed(editor);
             if (target) {
-                openModal(editor, target).catch(Notification.exception);
+                openDialog(editor, target).catch(Notification.exception);
             }
         });
     };

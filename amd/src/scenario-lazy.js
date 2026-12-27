@@ -18,7 +18,7 @@
 /**
  * The form of the dialog and the shelllab-v1 scenario: converting one into the other (pure functions, no DOM).
  *
- * @module     tiny_shelllab/scenario
+ * @module     tiny_shelllab/scenario-lazy
  * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

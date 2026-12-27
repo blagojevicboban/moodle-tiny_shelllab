@@ -13,10 +13,7 @@ jobs:
       - name: Run unit tests
         run: node --test tests/*.test.mjs
 
-  # Needs filter_shelllab, which is private until the first release: set the repository variable
-  # SHELLLAB_MOODLE_CI to true when the filter repository is public.
   test:
-    if: ${{ vars.SHELLLAB_MOODLE_CI == 'true' }}
     runs-on: ubuntu-24.04
 
     services:
