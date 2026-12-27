@@ -1,4 +1,4 @@
-@editor @editor_tiny @tiny_shelllab
+@editor @editor_tiny @tiny @tiny_shelllab
 Feature: Insert a ShellLab exercise from the TinyMCE editor
   As a teacher
   In order to embed Linux and Git exercises in course content
