@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 (2027010100), 2027-01-01
+
+- Graduated from beta to `MATURITY_STABLE` (1.0.0) alongside `filter_shelllab` 1.0.0.
+
 ## 0.6.0 (2026122700), 2026-12-27
 
 - Lazy-loaded the TinyMCE dialog (`ui-lazy.js` and `scenario-lazy.js`) on demand when opening or double-clicking an exercise, reducing the global `first.js` footprint.
