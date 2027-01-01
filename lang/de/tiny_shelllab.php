@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['buttontitle'] = 'ShellLab-Übung einfügen';
 $string['checks'] = 'Zusätzliche Prüfungen (JSON)';
-$string['checkshelp'] = 'Liste von Prüfungen wie {"type": "file_exists", "path": "/home/student/result.txt"}; sie laufen nach den Vorlagenprüfungen.';
+$string['checkshelp'] = 'Eine Liste von Prüfungen wie {"type": "file_exists", "path": "/home/student/result.txt"}; sie laufen nach den Prüfungen der Vorlage. Die Schaltfläche Prüfen erscheint, wenn mindestens eine vorhanden ist.';
 $string['cwd'] = 'Startverzeichnis';
 $string['errorchecks'] = 'Zusätzliche Prüfungen müssen eine JSON-Liste von Objekten mit einem "type"-Feld sein.';
 $string['errorfiles'] = 'Startdateien: Zeile {$a} ist keine Kopfzeile "=== /absoluter/pfad [mode] [owner]".';
@@ -38,7 +38,7 @@ $string['fileshelp'] = 'Jede Datei beginnt mit "=== /pfad [mode] [owner] [nonl]"
 $string['githistory'] = 'Git-Historie (JSON)';
 $string['githistoryhelp'] = 'Schritte vor dem Start: {"commit": "Nachricht", "files": {"a.txt": "text\\n"}}, {"branch": "Name"}, {"switch": "Name"}, {"merge": "Name"}, {"tag": "Name"}.';
 $string['githubhub'] = 'Simuliertes GitHub (JSON, optional)';
-$string['githubhubhelp'] = 'Fügt origin hinzu. Schlüssel: protected, requireReview, issues, prs.';
+$string['githubhubhelp'] = 'Fügt den Remote origin hinzu. Schlüssel: protected (Branchnamen), requireReview, issues (title, body, author, labels), prs (title, head, base, author).';
 $string['gitpath'] = 'Repository-Ordner';
 $string['gitremote'] = 'Remote origin hinzufügen';
 $string['group_git'] = 'Git-Übungen';

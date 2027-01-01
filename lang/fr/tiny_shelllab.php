@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['buttontitle'] = 'Insérer un exercice ShellLab';
 $string['checks'] = 'Vérifications supplémentaires (JSON)';
-$string['checkshelp'] = 'Liste de vérifications telle que {"type": "file_exists", "path": "/home/student/result.txt"}, exécutées après celles du modèle.';
+$string['checkshelp'] = 'Liste de vérifications telle que {"type": "file_exists", "path": "/home/student/result.txt"}, exécutées après celles du modèle. Le bouton Vérifier apparaît dès qu’il y en a au moins une.';
 $string['cwd'] = 'Dossier de départ';
 $string['errorchecks'] = 'Les vérifications supplémentaires doivent être une liste JSON d\'objets contenant "type".';
 $string['errorfiles'] = 'Fichiers de départ : la ligne {$a} n\'est pas un en-tête "=== /chemin/absolu [mode] [owner]".';
@@ -38,7 +38,7 @@ $string['fileshelp'] = 'Chaque fichier commence par "=== /chemin [mode] [owner] 
 $string['githistory'] = 'Historique Git (JSON)';
 $string['githistoryhelp'] = 'Étapes exécutées avant le début : {"commit": "message", "files": {"a.txt": "texte\\n"}}, {"branch": "nom"}, {"switch": "nom"}, {"merge": "nom"}, {"tag": "nom"}.';
 $string['githubhub'] = 'GitHub simulé (JSON, optionnel)';
-$string['githubhubhelp'] = 'Ajoute le dépôt distant origin. Clés : protected, requireReview, issues, prs.';
+$string['githubhubhelp'] = 'Ajoute le dépôt distant origin. Clés : protected (noms de branches), requireReview, issues (title, body, author, labels), prs (title, head, base, author).';
 $string['gitpath'] = 'Dossier du dépôt';
 $string['gitremote'] = 'Ajouter le dépôt distant origin';
 $string['group_git'] = 'Exercices Git';
